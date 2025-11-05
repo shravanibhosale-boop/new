@@ -1,1 +1,19 @@
+pipeline {
+    agent any
+    stages {
+        stage('Build') {
+            steps {
+                echo "Building code from GitHub..."
+            }
+        }
+    }
+    post {
+        success {
+            echo "✅ Build Success!"
+        }
+        failure {
+            echo "❌ Build Failed!"
+        }
+    }
+}
  
